@@ -1,0 +1,567 @@
+/* Reset y configuración base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Variables CSS actualizadas con colores morados más oscuros y similares */
+:root {
+    /* Colores para fondos - morados más oscuros con mínima diferencia */
+    --fondo-principal: #1A0F2E;
+    --fondo-secundario: #160B28;
+    --fondo-terciario: #120822;
+    --fondo-oscuro: #0E051C;
+    
+    /* Colores para letras - mantenidos iguales */
+    --texto-principal: #6A4F32;
+    --texto-secundario: #553E26;
+    --texto-terciario: #3F2E1B;
+    --texto-oscuro: #2A1F11;
+    
+    /* Colores adicionales para acentos - ligeramente más claros */
+    --acento-claro: #9A7A56;
+    --acento-hover: #8A6A4A;
+    --sombra-suave: rgba(0, 0, 0, 0.3);
+}
+
+/* Configuración del body */
+body {
+    font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+    background: var(--fondo-principal);
+    color: var(--texto-principal);
+    line-height: 1.6;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+.header {
+    background: var(--fondo-secundario);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px var(--sombra-suave);
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nav-brand h2 {
+    color: var(--texto-principal);
+    font-size: 2rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    color: var(--texto-secundario);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.nav-menu a:hover {
+    background: var(--texto-principal);
+    color: var(--fondo-principal);
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 2rem;
+    position: relative;
+    background: var(--fondo-principal);
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    color: var(--texto-principal);
+    margin-bottom: 1.5rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 8px var(--sombra-suave);
+}
+
+.hero-subtitle {
+    font-size: 1.4rem;
+    color: var(--texto-secundario);
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-button {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--texto-principal) 0%, var(--acento-claro) 100%);
+    color: var(--fondo-principal);
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(106, 79, 50, 0.3);
+}
+
+.cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(106, 79, 50, 0.4);
+    background: linear-gradient(135deg, var(--acento-claro) 0%, var(--texto-principal) 100%);
+    color: var(--fondo-principal);
+}
+
+/* Container general */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* ===== ESTILOS DEL CARRUSEL MODIFICADOS - IMÁGENES MÁS ALTAS Y MENOS ANCHAS ===== */
+
+/* Carrusel de imágenes */
+.image-carousel {
+    padding: 6rem 0;
+    background: var(--fondo-oscuro);
+    margin: 3rem 0;
+    border-radius: 0; /* CAMBIADO: de 20px a 0 para hacerlo recto */
+}
+
+.carousel-title {
+    text-align: center;
+    font-size: 3.2rem;
+    margin-bottom: 5rem;
+    color: var(--texto-principal);
+    font-weight: 700;
+    text-shadow: 2px 2px 8px var(--sombra-suave);
+    letter-spacing: 2px;
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    max-width: 1600px; /* AUMENTADO AÚN MÁS: para mostrar mayor ancho */
+    height: 700px; /* ALTURA MANTENIDA */
+    margin: 0 auto;
+    border-radius: 0; /* CAMBIADO: de 25px a 0 para hacerlo recto */
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+    border: 4px solid var(--texto-principal);
+}
+
+.carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: all 1.2s ease;
+    transform: translateX(100px);
+}
+
+.carousel-slide.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.slide-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--fondo-secundario);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Estilos mejorados para las imágenes dentro del carrusel */
+.slide-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.6s ease;
+    filter: brightness(1.08) contrast(1.15) saturate(1.15);
+}
+
+/* Efecto hover mejorado en las imágenes */
+.carousel-slide:hover .slide-placeholder img {
+    transform: scale(1.05);
+    filter: brightness(1.15) contrast(1.2) saturate(1.2);
+}
+
+/* Indicadores del carrusel mejorados */
+.carousel-indicators {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+    z-index: 10;
+}
+
+.indicator {
+    width: 18px;
+    height: 18px;
+    background: rgba(106, 79, 50, 0.4);
+    border: 3px solid var(--texto-principal);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.5s ease;
+}
+
+.indicator.active {
+    background: var(--texto-principal);
+    transform: scale(1.6);
+    box-shadow: 0 0 25px rgba(106, 79, 50, 0.9);
+}
+
+.indicator:hover {
+    background: var(--acento-claro);
+    transform: scale(1.4);
+    box-shadow: 0 0 20px rgba(106, 79, 50, 0.6);
+}
+
+/* ===== FIN ESTILOS DEL CARRUSEL ===== */
+
+/* Services Section con ANIMACIONES MODIFICADAS - ICONO SIN MOVIMIENTO */
+.services {
+    padding: 5rem 2rem;
+    background: var(--fondo-secundario);
+    border-radius: 0; /* CAMBIADO: de 20px a 0 para hacerlo recto */
+    margin: 3rem 0;
+    border: 1px solid rgba(106, 79, 50, 0.2);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--texto-principal);
+    margin-bottom: 3rem;
+    font-weight: 700;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.service-card {
+    background: var(--fondo-principal);
+    padding: 2rem;
+    border-radius: 0; /* CAMBIADO: de 15px a 0 para hacerlo recto */
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 5px 15px var(--sombra-suave);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Efecto de fondo animado en hover */
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(106, 79, 50, 0.1), transparent);
+    transition: left 0.6s ease;
+}
+
+.service-card:hover::before {
+    left: 100%;
+}
+
+/* Efectos de hover mejorados */
+.service-card:hover {
+    border-color: var(--texto-principal);
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(106, 79, 50, 0.3);
+    background: linear-gradient(135deg, var(--fondo-principal) 0%, var(--fondo-terciario) 100%);
+}
+
+/* ICONO SIN ANIMACIÓN - MANTIENE QUIETO */
+.service-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+    /* Sin transiciones para mantenerlo quieto */
+}
+
+/* Resto de animaciones mantienen igual */
+.service-card h3 {
+    color: var(--texto-principal);
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+}
+
+.service-card:hover h3 {
+    color: var(--acento-claro);
+    transform: translateY(-2px);
+}
+
+.service-card p {
+    color: var(--texto-secundario);
+    line-height: 1.6;
+    transition: all 0.3s ease;
+}
+
+.service-card:hover p {
+    color: var(--texto-principal);
+    transform: translateY(-1px);
+}
+
+/* Efecto de brillo en hover */
+.service-card::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    bottom: -50%;
+    left: -50%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.03), transparent);
+    transform: rotateZ(60deg) translate(-5em, 7.5em);
+    transition: all 0.6s ease;
+    opacity: 0;
+}
+
+.service-card:hover::after {
+    transform: rotateZ(45deg) translate(-1em, -5em);
+    opacity: 1;
+}
+
+/* Contact Section */
+.contact {
+    padding: 5rem 2rem;
+    background: var(--fondo-secundario);
+    border-radius: 0; /* CAMBIADO: de 20px a 0 para hacerlo recto */
+    margin: 3rem 0;
+    border: 1px solid rgba(106, 79, 50, 0.2);
+    text-align: center;
+}
+
+.contact-content-simple {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.contact-info-center h3 {
+    color: var(--texto-principal);
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.contact-info-center p {
+    color: var(--texto-secundario);
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    line-height: 1.8;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.1rem;
+    color: var(--texto-secundario);
+}
+
+.contact-icon {
+    font-size: 1.5rem;
+}
+
+.instagram-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.ig-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #833AB4, #E1306C, #F56040);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(131, 58, 180, 0.3);
+}
+
+.ig-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(131, 58, 180, 0.4);
+    color: white;
+}
+
+.ig-text {
+    color: var(--texto-secundario);
+    font-style: italic;
+    margin: 0;
+}
+
+/* Footer */
+.footer {
+    background: var(--fondo-oscuro);
+    color: var(--texto-secundario);
+    text-align: center;
+    padding: 2rem;
+    border-top: 2px solid var(--texto-principal);
+}
+
+/* Responsividad mejorada */
+@media (max-width: 1024px) {
+    .carousel-container {
+        max-width: 95%;
+        height: 600px; /* Ajustado proporcionalmente */
+    }
+    
+    .carousel-title {
+        font-size: 2.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .nav-menu {
+        gap: 1rem;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    /* Carrusel responsive mejorado */
+    .carousel-container {
+        height: 500px; /* Proporción ajustada para móviles */
+        max-width: 98%;
+        margin: 0 10px;
+    }
+    
+    .carousel-title {
+        font-size: 2.4rem;
+        margin-bottom: 3rem;
+    }
+    
+    .image-carousel {
+        padding: 4rem 0;
+    }
+
+    .contact-details {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .cta-button {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+
+    /* Carrusel móvil mejorado */
+    .carousel-container {
+        height: 400px; /* Altura reducida para móviles pequeños */
+        margin: 0 5px;
+        border-radius: 0; /* CAMBIADO: de 20px a 0 para hacerlo recto */
+    }
+    
+    .carousel-title {
+        font-size: 1.8rem;
+        margin-bottom: 2.5rem;
+    }
+    
+    .indicator {
+        width: 14px;
+        height: 14px;
+    }
+    
+    .carousel-indicators {
+        gap: 15px;
+        bottom: 20px;
+    }
+    
+    .image-carousel {
+        padding: 3rem 0;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .contact-info-center h3 {
+        font-size: 1.6rem;
+    }
+
+    .contact-info-center p {
+        font-size: 1.1rem;
+    }
+}
